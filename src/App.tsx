@@ -24,11 +24,11 @@ export function App() {
       {/* Fixed global architectural background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-45"
+        className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-40"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-violet-600/10 blur-3xl"
+        className="pointer-events-none fixed bottom-0 right-0 h-[26rem] w-[26rem] rounded-full bg-blue-600/10 blur-3xl"
       />
 
       <Navbar />

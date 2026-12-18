@@ -75,17 +75,17 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16 sm:h-20"
       >
-        {/* Brand Logo */}
+        {/* Brand Logo (MY Initials) */}
         <a
           href="#top"
-          className="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg px-1.5 py-1"
+          className="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl px-1 py-1 min-w-0"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-cyan-400 to-violet-500 p-[1px] shadow-sm shadow-cyan-500/20">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-cyan-400 to-sky-400 p-[1px] shadow-sm shadow-cyan-500/20">
             <span className="flex h-full w-full items-center justify-center rounded-[11px] bg-[#090f1e] font-mono text-sm font-bold text-cyan-300 group-hover:text-white transition-colors">
               {portfolioData.personal.initials}
             </span>
           </span>
-          <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white">
+          <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white truncate">
             {portfolioData.personal.name}
           </span>
         </a>

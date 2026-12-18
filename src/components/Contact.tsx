@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
@@ -31,6 +32,7 @@ export function Contact() {
 
   const githubSocial = socialLinks.find((s) => s.id === 'github');
   const linkedinSocial = socialLinks.find((s) => s.id === 'linkedin');
+  const instagramSocial = socialLinks.find((s) => s.id === 'instagram');
 
   // Keep aria-invalid and aria-describedby synchronized after interaction
   useEffect(() => {
@@ -260,7 +262,6 @@ export function Contact() {
       return;
     }
 
-    // Zero-config mailto integration fallback
     const mailtoSubject = encodeURIComponent(`[Portfolio Contact] ${subject}`);
     const mailtoBody = encodeURIComponent(
       `Hi Mohd Yasin,\n\nName: ${name}\nEmail: ${email}\n\n${message}`
@@ -269,7 +270,7 @@ export function Contact() {
     setSubmitState({
       status: 'success',
       message:
-        'Your email client has been opened with your message pre-filled. (Configure Web3Forms or Formspree in src/config/portfolioData.ts for silent in-page delivery.)',
+        'Your email client has been opened with your message pre-filled to Mohd Yasin.',
     });
   };
 
@@ -293,115 +294,200 @@ export function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Direct Contact Details */}
           <div className="lg:col-span-5 space-y-4 min-w-0">
-            <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-start gap-3.5 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
-                    <Mail className="w-5 h-5" aria-hidden="true" />
+            <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-3.5">
+              {/* Email Card + Copy + Direct mailto */}
+              <div className="rounded-xl border border-slate-800/90 bg-slate-950/65 p-4 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
+                      <Mail className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        Email Address
+                      </p>
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className="mt-1 block text-sm sm:text-base font-semibold text-white hover:text-cyan-300 transition-colors break-all"
+                      >
+                        {contact.email}
+                      </a>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                      Email Address
-                    </p>
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="mt-1 block text-sm sm:text-base font-semibold text-white hover:text-cyan-300 transition-colors break-all"
-                    >
-                      {contact.email}
-                    </a>
-                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-400/45 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        <span className="text-emerald-300">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-400/45 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-cyan-200 hover:bg-cyan-400/20 hover:border-cyan-400/55 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-300">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>Send Direct Email</span>
+                </a>
               </div>
 
-              {linkedinSocial && (
+              {/* Instagram Card */}
+              {instagramSocial && (
                 <a
-                  href={linkedinSocial.href}
+                  href={instagramSocial.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 hover:border-cyan-400/40 transition-colors group"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 hover:border-cyan-400/45 hover:-translate-y-0.5 transition-all group"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-400/25 text-blue-300 group-hover:text-cyan-300">
-                    <SocialIcon platform="linkedin" className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-400/25 text-cyan-300 group-hover:border-cyan-400/50 transition-colors">
+                      <SocialIcon platform="instagram" className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        Instagram
+                      </p>
+                      <p className="text-sm font-semibold text-white group-hover:text-cyan-200 truncate">
+                        {instagramSocial.handle}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                      LinkedIn Profile
-                    </p>
-                    <p className="text-sm font-semibold text-white group-hover:text-cyan-200">
-                      {linkedinSocial.handle}
-                    </p>
-                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-slate-500 group-hover:text-cyan-300 shrink-0 transition-colors"
+                    aria-hidden="true"
+                  />
                 </a>
               )}
 
+              {/* GitHub Card */}
               {githubSocial && (
                 <a
                   href={githubSocial.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 hover:border-cyan-400/40 transition-colors group"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 hover:border-cyan-400/45 hover:-translate-y-0.5 transition-all group"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 border border-violet-400/25 text-violet-300 group-hover:text-cyan-300">
-                    <SocialIcon platform="github" className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-400/25 text-blue-300 group-hover:text-cyan-300 transition-colors">
+                      <SocialIcon platform="github" className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        GitHub Profile
+                      </p>
+                      <p className="text-sm font-semibold text-white group-hover:text-cyan-200 truncate">
+                        {githubSocial.handle}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                      GitHub Profile
-                    </p>
-                    <p className="text-sm font-semibold text-white group-hover:text-cyan-200">
-                      {githubSocial.handle}
-                    </p>
-                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-slate-500 group-hover:text-cyan-300 shrink-0 transition-colors"
+                    aria-hidden="true"
+                  />
                 </a>
               )}
 
+              {/* LinkedIn Card — configurable; shows Coming Soon until URL is provided */}
+              {linkedinSocial && (
+                linkedinSocial.comingSoon || !linkedinSocial.href ? (
+                  <div
+                    aria-label="LinkedIn profile coming soon"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-slate-800 bg-slate-950/45 p-4"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-400/20 text-blue-300/75">
+                        <SocialIcon platform="linkedin" className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                          LinkedIn Profile
+                        </p>
+                        <p className="text-sm font-medium text-slate-300">
+                          Mohd Yasin
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-mono text-slate-400">
+                      Coming Soon
+                    </span>
+                  </div>
+                ) : (
+                  <a
+                    href={linkedinSocial.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 hover:border-cyan-400/45 hover:-translate-y-0.5 transition-all group"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-400/25 text-blue-300 group-hover:text-cyan-300 transition-colors">
+                        <SocialIcon platform="linkedin" className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                          LinkedIn Profile
+                        </p>
+                        <p className="text-sm font-semibold text-white group-hover:text-cyan-200 truncate">
+                          {linkedinSocial.handle}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-slate-500 group-hover:text-cyan-300 shrink-0 transition-colors"
+                      aria-hidden="true"
+                    />
+                  </a>
+                )
+              )}
+
+              {/* WhatsApp Direct Card */}
               {whatsapp.enabled && (
                 <a
                   href={buildWhatsAppHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-4 hover:border-emerald-400/50 transition-colors group"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-4 hover:border-emerald-400/50 hover:-translate-y-0.5 transition-all group"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-5 h-5"
-                      aria-hidden="true"
-                    >
-                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.34 4.97L2 22l5.26-1.38a9.86 9.86 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.76 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.62-.15-.2-1.24-1.65-1.24-3.15s.79-2.23 1.07-2.54c.28-.31.61-.39.81-.39h.59c.19 0 .44-.07.69.53.25.61.87 2.12.95 2.28.08.15.13.33.03.53-.1.2-.15.33-.31.51-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.97-1.21.2-.31.41-.26.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.36.08.13.08.74-.16 1.42Z" />
-                    </svg>
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="w-5 h-5"
+                        aria-hidden="true"
+                      >
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.34 4.97L2 22l5.26-1.38a9.86 9.86 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.76 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.62-.15-.2-1.24-1.65-1.24-3.15s.79-2.23 1.07-2.54c.28-.31.61-.39.81-.39h.59c.19 0 .44-.07.69.53.25.61.87 2.12.95 2.28.08.15.13.33.03.53-.1.2-.15.33-.31.51-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.97-1.21.2-.31.41-.26.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.36.08.13.08.74-.16 1.42Z" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono uppercase tracking-wider text-emerald-300/90">
+                        WhatsApp Direct
+                      </p>
+                      <p className="text-sm font-semibold text-white group-hover:text-emerald-200 truncate">
+                        {whatsapp.displayNumber}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-mono uppercase tracking-wider text-emerald-300/90">
-                      WhatsApp Direct
-                    </p>
-                    <p className="text-sm font-semibold text-white group-hover:text-emerald-200 truncate">
-                      {whatsapp.displayNumber}
-                    </p>
-                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-emerald-400/70 group-hover:text-emerald-300 shrink-0 transition-colors"
+                    aria-hidden="true"
+                  />
                 </a>
               )}
 
+              {/* Location */}
               <div className="flex items-center gap-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 border border-cyan-400/25 text-cyan-300">
                   <MapPin className="w-5 h-5" aria-hidden="true" />
@@ -425,7 +511,6 @@ export function Contact() {
               className="glass-card rounded-2xl p-6 sm:p-8 space-y-5"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Name */}
                 <div className="flex flex-col">
                   <label htmlFor="contact-name" className="text-sm font-medium text-slate-200">
                     Name
@@ -454,7 +539,6 @@ export function Contact() {
                   </div>
                 </div>
 
-                {/* Email */}
                 <div className="flex flex-col">
                   <label htmlFor="contact-email" className="text-sm font-medium text-slate-200">
                     Email
@@ -483,7 +567,6 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Subject */}
               <div className="flex flex-col">
                 <label htmlFor="contact-subject" className="text-sm font-medium text-slate-200">
                   Subject
@@ -511,7 +594,6 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Message */}
               <div className="flex flex-col">
                 <label htmlFor="contact-message" className="text-sm font-medium text-slate-200">
                   Message
@@ -539,7 +621,6 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Submit Feedback */}
               {submitState.status === 'success' && (
                 <div
                   role="status"

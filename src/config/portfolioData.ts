@@ -17,8 +17,8 @@ export const portfolioData: PortfolioConfig = {
   personal: {
     name: 'Mohd Yasin',
     initials: 'MY',
-    roleHeadline: 'Aspiring Software Developer & Computer Science Student',
-    identityLine: 'Aspiring Software Developer | CSE Student | Tech Enthusiast',
+    roleHeadline: 'Aspiring Software Developer | B.Tech CSE Student',
+    identityLine: 'B.Tech CSE • Shadan College of Engineering and Technology',
     shortIntro:
       "Hello! I'm Mohd Yasin, a second-year Computer Science and Engineering student at Shadan College of Engineering and Technology. I am passionate about technology, programming, problem-solving, and building creative digital solutions. I am continuously learning new technologies and developing projects to improve my technical skills.",
     college: 'Shadan College of Engineering and Technology',
@@ -26,10 +26,9 @@ export const portfolioData: PortfolioConfig = {
     currentYear: '2nd Year Student',
     location: 'Hyderabad, Telangana, India',
     availabilityBadge: 'Open to Internships & Collaborations',
-    // Replace /public/images/mohd-yasin-profile.jpg or update these paths anytime
-    profileImageHero: '/images/mohd-yasin-profile.jpg',
-    profileImageAbout: '/images/mohd-yasin-profile.jpg',
-    profileImageAlt: 'Mohd Yasin — B.Tech CSE Student & Aspiring Software Developer',
+    // Single navbar avatar image — replace /public/images/mohd-yasin-profile.jpg anytime
+    profileAvatar: '/images/mohd-yasin-profile.jpg',
+    profileImageAlt: 'Mohd Yasin profile photograph',
     // Replace /public/resume/Mohd_Yasin_Resume.pdf with your updated resume PDF
     resumeUrl: '/resume/Mohd_Yasin_Resume.pdf',
     resumeFileName: 'Mohd_Yasin_Resume.pdf',
@@ -39,30 +38,28 @@ export const portfolioData: PortfolioConfig = {
     {
       id: 'github',
       label: 'GitHub',
-      href: 'https://github.com/mohdyasin-dev',
-      handle: '@mohdyasin-dev',
-      isPlaceholder: true,
+      href: 'https://github.com/yasinmalik89',
+      handle: '@yasinmalik89',
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/mohd-yasin-cse',
-      handle: 'in/mohd-yasin-cse',
-      isPlaceholder: true,
+      // Add your LinkedIn profile URL here and set comingSoon: false when ready
+      href: '',
+      handle: 'Coming Soon',
+      comingSoon: true,
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      href: 'https://www.instagram.com/mohdyasin.dev',
-      handle: '@mohdyasin.dev',
-      isPlaceholder: true,
+      href: 'https://www.instagram.com/mohd_yasin_malik/',
+      handle: '@mohd_yasin_malik',
     },
     {
       id: 'email',
       label: 'Email',
-      href: 'mailto:mohdyasin.cse@example.com',
-      handle: 'mohdyasin.cse@example.com',
-      isPlaceholder: true,
+      href: 'mailto:mohdyasinyasin731@gmail.com',
+      handle: 'mohdyasinyasin731@gmail.com',
     },
   ],
 
@@ -136,162 +133,97 @@ export const portfolioData: PortfolioConfig = {
   ],
 
   skills: {
-    note: 'Editable skill inventory — organized by domain without artificial proficiency percentages.',
+    note: 'Honest skill snapshot reflecting current learning progress — no percentage bars or inflated expertise.',
     categories: [
       {
         id: 'programming-languages',
         title: 'Programming Languages',
-        description: 'Core languages I study and practice for problem-solving and software logic.',
+        description: 'Languages I study and practice for coursework, logic building, and problem-solving.',
         iconName: 'code',
-        skills: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript'],
+        skills: [
+          { name: 'C', level: 'Familiar With' },
+          { name: 'C++', level: 'Familiar With' },
+          { name: 'Python', level: 'Familiar With' },
+          { name: 'Java', level: 'Currently Learning' },
+          { name: 'JavaScript', level: 'Currently Learning' },
+          { name: 'TypeScript', level: 'Beginner' },
+        ],
       },
       {
         id: 'web-development',
         title: 'Web Development',
-        description: 'Frontend and web technologies for building modern, responsive interfaces.',
+        description: 'Technologies I use and learn for creating responsive web interfaces.',
         iconName: 'globe',
-        skills: ['HTML5', 'CSS3', 'Tailwind CSS', 'React', 'Responsive Design', 'REST APIs'],
+        skills: [
+          { name: 'HTML5', level: 'Familiar With' },
+          { name: 'CSS3', level: 'Familiar With' },
+          { name: 'Tailwind CSS', level: 'Currently Learning' },
+          { name: 'React', level: 'Currently Learning' },
+          { name: 'Responsive Design', level: 'Familiar With' },
+          { name: 'REST APIs', level: 'Beginner' },
+        ],
       },
       {
         id: 'database-management',
         title: 'Database Management',
-        description: 'Foundational data modeling and querying concepts for software applications.',
+        description: 'Foundational data modeling and querying concepts I am actively building.',
         iconName: 'database',
-        skills: ['SQL', 'MySQL', 'PostgreSQL (Basics)', 'Database Design'],
+        skills: [
+          { name: 'SQL', level: 'Currently Learning' },
+          { name: 'MySQL', level: 'Beginner' },
+          { name: 'PostgreSQL (Basics)', level: 'Beginner' },
+          { name: 'Database Design', level: 'Beginner' },
+        ],
       },
       {
         id: 'developer-tools',
         title: 'Developer Tools',
-        description: 'Everyday tools for version control, editing, debugging, and collaboration.',
+        description: 'Everyday tools for version control, code editing, and browser debugging.',
         iconName: 'wrench',
-        skills: ['Git', 'GitHub', 'VS Code', 'Linux / CLI', 'Chrome DevTools', 'Vite'],
-      },
-      {
-        id: 'other-technical-skills',
-        title: 'Other Technical Skills',
-        description: 'Core computer science concepts and engineering practices.',
-        iconName: 'cpu',
         skills: [
-          'Data Structures & Algorithms',
-          'Object-Oriented Programming',
-          'Problem Solving',
-          'UI/UX Fundamentals',
-          'Technical Documentation',
+          { name: 'Git', level: 'Familiar With' },
+          { name: 'GitHub', level: 'Familiar With' },
+          { name: 'VS Code', level: 'Familiar With' },
+          { name: 'Linux / CLI', level: 'Beginner' },
+          { name: 'Chrome DevTools', level: 'Familiar With' },
+          { name: 'Vite', level: 'Beginner' },
         ],
       },
     ],
   },
 
   /**
-   * Add unlimited projects here.
-   * Each card automatically renders with thumbnail, technologies, GitHub link,
-   * Live Demo link, and interactive View Project modal.
+   * Featured portfolio projects.
+   * Add additional project objects here anytime to expand the gallery.
    */
   projects: [
     {
-      id: 'project-one',
-      title: 'Project One',
-      category: 'Web Application',
+      id: 'offcampus',
+      title: 'OffCampus',
+      category: 'Featured Web Project',
       shortDescription:
-        'Editable project placeholder — designed to showcase a modern full-stack or frontend web application once ready.',
+        'A web project built to help students explore off-campus opportunities and discover technical hackathons, workshops, seminars, and student activities in one organized portal.',
       fullDescription:
-        'This is an editable placeholder card for Project One. Replace this title, thumbnail image, description, technology stack, and repository/demo links inside src/config/portfolioData.ts as soon as your project is ready to publish.',
-      thumbnail: '/images/project-one-placeholder.jpg',
-      thumbnailAlt: 'Project One placeholder UI preview thumbnail',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'REST API'],
-      githubUrl: 'https://github.com/mohdyasin-dev/project-one',
-      liveUrl: 'https://example.com/project-one',
-      statusLabel: 'Placeholder Project',
-      isPlaceholder: true,
+        'OffCampus (live portal titled CampusEvents) is a student-focused web platform built to help students explore opportunities, browse events across multiple domains, search and filter upcoming schedules, view notices, and register for activities online.',
+      thumbnail: '/images/offcampus-preview.png',
+      thumbnailAlt: 'Live preview screenshot of the OffCampus web portal',
+      technologies: [],
+      liveUrl: 'https://offcampus-lake.vercel.app',
+      statusLabel: 'Live on Vercel',
+      isPlaceholder: false,
       highlights: [
-        'Placeholder slot ready for your first featured software or web application.',
-        'Supports custom screenshot/thumbnail, tech stack badges, and live + GitHub links.',
-        'Simply update the Project One object in src/config/portfolioData.ts.',
-      ],
-    },
-    {
-      id: 'project-two',
-      title: 'Project Two',
-      category: 'Developer Tool',
-      shortDescription:
-        'Editable project placeholder — ideal for highlighting a developer utility, CLI tool, or interactive API workspace.',
-      fullDescription:
-        'This is an editable placeholder card for Project Two. It demonstrates how developer tools, API integrations, or utility projects will appear in your portfolio gallery with clean metadata and quick preview modals.',
-      thumbnail: '/images/project-two-placeholder.jpg',
-      thumbnailAlt: 'Project Two placeholder developer workspace thumbnail',
-      technologies: ['Python', 'JavaScript', 'Node.js', 'SQL'],
-      githubUrl: 'https://github.com/mohdyasin-dev/project-two',
-      liveUrl: 'https://example.com/project-two',
-      statusLabel: 'Placeholder Project',
-      isPlaceholder: true,
-      highlights: [
-        'Placeholder slot ready for your second project (e.g. Python tool, DSA visualizer, or backend API).',
-        'Category filtering automatically updates when you add or rename project categories.',
-        'Set isPlaceholder to false when you publish the finished project.',
-      ],
-    },
-    {
-      id: 'project-three',
-      title: 'Project Three',
-      category: 'Systems & Cloud',
-      shortDescription:
-        'Editable project placeholder — ready to feature a database-backed app, dashboard, or academic software build.',
-      fullDescription:
-        'This is an editable placeholder card for Project Three. You can duplicate this structure in src/config/portfolioData.ts to add unlimited new projects, swap thumbnails, or remove entries anytime without touching layout code.',
-      thumbnail: '/images/project-three-placeholder.jpg',
-      thumbnailAlt: 'Project Three placeholder dashboard monitor thumbnail',
-      technologies: ['Java', 'MySQL', 'HTML5', 'CSS3'],
-      githubUrl: 'https://github.com/mohdyasin-dev/project-three',
-      liveUrl: 'https://example.com/project-three',
-      statusLabel: 'Placeholder Project',
-      isPlaceholder: true,
-      highlights: [
-        'Placeholder slot for a third project such as a student portal, system monitor, or hackathon build.',
-        'Includes built-in modal inspection for architecture notes and feature highlights.',
-        'Designed for instant customization from a single data file.',
+        'Helps students explore opportunities, technical competitions, workshops, seminars, and sports/cultural activities.',
+        'Includes multi-domain category filtering, live event search, event calendar, campus notices, and registration pages.',
+        'Deployed and publicly accessible on Vercel at offcampus-lake.vercel.app.',
       ],
     },
   ],
 
   /**
-   * Dedicated section for technical certifications, online courses, coding
-   * achievements, hackathons, workshops, and academic milestones.
+   * Verified certifications & achievements (displays at most 2 genuine entries).
+   * Add real earned certifications here when verified.
    */
-  certifications: [
-    {
-      id: 'cert-placeholder-1',
-      title: 'Technical Certification Slot (Editable)',
-      organization: 'Issuing Organization (e.g., Coursera / NPTEL / freeCodeCamp)',
-      date: 'Month Year',
-      category: 'Technical Certification',
-      description:
-        'Placeholder entry for an upcoming or earned technical certification. Add your certificate image path and verification URL in portfolioData.ts.',
-      credentialUrl: 'https://example.com/certificate',
-      certificateImage: '/images/project-one-placeholder.jpg',
-      isPlaceholder: true,
-    },
-    {
-      id: 'cert-placeholder-2',
-      title: 'Online Course Completion Slot (Editable)',
-      organization: 'Course Platform (e.g., CS50 / Udemy / Google)',
-      date: 'Month Year',
-      category: 'Online Course',
-      description:
-        'Use this slot to showcase completed programming, web development, or computer science courses.',
-      credentialUrl: 'https://example.com/course',
-      isPlaceholder: true,
-    },
-    {
-      id: 'cert-placeholder-3',
-      title: 'Hackathon / Coding Workshop Slot (Editable)',
-      organization: 'College / Tech Community / Hackathon Organizer',
-      date: 'Month Year',
-      category: 'Hackathon',
-      description:
-        'Highlight hackathons, coding competitions, technical workshops, or academic achievements at Shadan College of Engineering and Technology and beyond.',
-      isPlaceholder: true,
-    },
-  ],
+  certifications: [],
 
   currentlyLearning: [
     {
@@ -351,7 +283,7 @@ export const portfolioData: PortfolioConfig = {
   },
 
   contact: {
-    email: 'mohdyasin.cse@example.com',
+    email: 'mohdyasinyasin731@gmail.com',
     location: 'Hyderabad, Telangana, India',
     availabilityText:
       'Open to software engineering internships, collaborative student projects, hackathons, and networking with developers and recruiters.',

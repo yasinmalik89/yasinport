@@ -5,6 +5,8 @@ export interface SocialLink {
   label: string;
   href: string;
   handle: string;
+  /** Set to true while waiting for a real profile URL so UI shows "Coming Soon" cleanly */
+  comingSoon?: boolean;
   /** Set to true while using a placeholder URL so UI can optionally show a subtle hint or keep clean */
   isPlaceholder?: boolean;
 }
@@ -22,12 +24,19 @@ export interface EducationItem {
   isPlaceholder?: boolean;
 }
 
+export type SkillLevel = 'Currently Learning' | 'Beginner' | 'Familiar With';
+
+export interface SkillItem {
+  name: string;
+  level: SkillLevel;
+}
+
 export interface SkillCategory {
   id: string;
   title: string;
   description: string;
-  iconName: 'code' | 'globe' | 'database' | 'wrench' | 'cpu';
-  skills: string[];
+  iconName: 'code' | 'globe' | 'database' | 'wrench';
+  skills: SkillItem[];
 }
 
 export interface ProjectItem {
@@ -39,7 +48,7 @@ export interface ProjectItem {
   thumbnail: string;
   thumbnailAlt: string;
   technologies: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl: string;
   statusLabel: string;
   isPlaceholder: boolean;
@@ -111,8 +120,7 @@ export interface PortfolioConfig {
     currentYear: string;
     location: string;
     availabilityBadge: string;
-    profileImageHero: string;
-    profileImageAbout: string;
+    profileAvatar: string;
     profileImageAlt: string;
     resumeUrl: string;
     resumeFileName: string;
